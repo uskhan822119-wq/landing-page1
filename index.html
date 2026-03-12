@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS | premium digital experience</title>
+  <!-- Font Awesome (for clean icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #1e1e2f;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* ===== MODERN GLASS, GRADIENTS & ANIMATIONS ===== */
+    :root {
+      --primary: #5f4bdb;
+      --primary-light: #8672ff;
+      --secondary: #ff6b6b;
+      --dark: #1a1a2e;
+      --light: #f8faff;
+      --accent-gradient: linear-gradient(135deg, #5f4bdb, #c85b9e);
+      --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* polished scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #5f4bdb, #a35bc7); border-radius: 10px; }
+
+    /* ----- NAVBAR (STICKY, GLASS) ----- */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+      border-bottom: 1px solid rgba(95, 75, 219, 0.1);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2d2d44;
+      transition: 0.2s;
+      font-size: 1rem;
+      position: relative;
+    }
+
+    .nav-links a:after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--accent-gradient);
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #5f4bdb;
+    }
+    .nav-links a:hover:after {
+      width: 100%;
+    }
+
+    .nav-btn {
+      background: var(--accent-gradient);
+      color: white !important;
+      padding: 0.6rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px -8px #5f4bdbaa;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 25px -8px #5f4bdb;
+    }
+    .nav-btn:hover:after { width: 0; } /* remove underline */
+
+    /* ----- HERO SECTION (impact + gradient) ----- */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 2rem 8%;
+      background: radial-gradient(circle at 80% 30%, rgba(95, 75, 219, 0.05) 0%, transparent 40%),
+                  radial-gradient(circle at 20% 70%, rgba(199, 91, 158, 0.05) 0%, transparent 40%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(145deg, #1e1e2f, #3d3d66);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-highlight {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #4a4a68;
+      max-width: 550px;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      border: none;
+      padding: 1rem 2.8rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 15px 30px -10px #5f4bdbcc;
+      transition: 0.25s;
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+    }
+    .btn-primary:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 40px -12px #5f4bdb;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #e0e0f0;
+      padding: 1rem 2.8rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      color: #2d2d44;
+    }
+    .btn-outline:hover {
+      border-color: #5f4bdb;
+      background: #f8f6ff;
+      transform: translateY(-4px);
+    }
+
+    .hero-image {
+      position: relative;
+    }
+    .hero-image img {
+      width: 100%;
+      border-radius: 30px;
+      box-shadow: var(--shadow-xl);
+      animation: float 6s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* floating badge */
+    .badge {
+      position: absolute;
+      bottom: 30px;
+      left: -20px;
+      background: white;
+      padding: 1rem 2rem;
+      border-radius: 80px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      font-weight: 700;
+      border-left: 5px solid #ff6b6b;
+    }
+    .badge span { color: #5f4bdb; font-size: 1.4rem; margin-right: 5px; }
+
+    /* ===== CLIENTS MARQUEE (social proof) ===== */
+    .marquee-section {
+      padding: 2rem 8%;
+      background: #ffffff;
+      border-top: 1px solid #ececff;
+      border-bottom: 1px solid #ececff;
+    }
+    .marquee {
+      display: flex;
+      gap: 4rem;
+      overflow: hidden;
+      white-space: nowrap;
+      mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+    }
+    .marquee-content {
+      display: flex;
+      gap: 4rem;
+      animation: scroll 30s linear infinite;
+    }
+    .marquee-content i { font-size: 2rem; color: #aaaacc; }
+    .marquee-content span { font-weight: 600; color: #5a5a7a; font-size: 1.5rem; }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== FEATURES section (cards with micro-interactions) ===== */
+    .features {
+      padding: 6rem 8%;
+      background: #fbfcff;
+    }
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      text-align: center;
+      background: linear-gradient(145deg, #1e1e2f, #4a4a7a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: #6b6b93;
+      font-size: 1.3rem;
+      margin-bottom: 4rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+    .feature-card {
+      background: white;
+      padding: 2.5rem 2rem;
+      border-radius: 40px;
+      box-shadow: 0 15px 35px -15px rgba(0,0,0,0.08);
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      border: 1px solid #f0f0fd;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-20px) scale(1.02);
+      box-shadow: 0 30px 50px -20px #5f4bdb80;
+      border-color: transparent;
+    }
+    .feature-card:hover::before { transform: scaleX(1); }
+
+    .feature-icon {
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, #5f4bdb20, #c85b9e20);
+      width: fit-content;
+      padding: 1rem;
+      border-radius: 30px;
+      margin-bottom: 2rem;
+    }
+    .feature-card h3 { font-size: 1.9rem; margin-bottom: 0.8rem; }
+    .feature-card p { color: #55557a; line-height: 1.7; }
+
+    /* ===== SHOWCASE / PORTFOLIO (trust) ===== */
+    .showcase {
+      padding: 6rem 8%;
+      background: white;
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.2rem;
+      margin-top: 3rem;
+    }
+    .showcase-item {
+      border-radius: 35px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 15px 30px -15px rgba(0,0,0,0.2);
+      transition: 0.4s;
+      height: 280px;
+    }
+    .showcase-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s;
+    }
+    .showcase-item:hover img { transform: scale(1.1); }
+    .showcase-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, #1a1a2ee0);
+      color: white;
+      padding: 2rem;
+      transform: translateY(100%);
+      transition: 0.4s;
+    }
+    .showcase-item:hover .showcase-overlay { transform: translateY(0); }
+
+    /* ===== TESTIMONIALS carousel (modern) ===== */
+    .testimonials {
+      padding: 6rem 8%;
+      background: linear-gradient(145deg, #f3f5ff, #ffffff);
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .testimonial-card {
+      background: white;
+      border-radius: 40px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 45px -20px #5f4bdb40;
+      border: 1px solid #ececff;
+      transition: 0.3s;
+    }
+    .testimonial-card:hover { transform: rotate(1deg) scale(1.02); }
+    .stars { color: #ffb800; margin: 1.2rem 0; font-size: 1.2rem; }
+    .testimonial-text { font-size: 1.2rem; line-height: 1.7; color: #2a2a44; font-style: italic; }
+    .author { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+    .author img { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; }
+    .author h4 { font-weight: 700; }
+    .author p { color: #7777a3; }
+
+    /* ===== CTA SECTION (conversion) ===== */
+    .cta {
+      padding: 5rem 8%;
+      background: var(--accent-gradient);
+      text-align: center;
+      color: white;
+      border-radius: 60px 60px 0 0;
+      margin-top: 3rem;
+    }
+    .cta h2 { font-size: 3.5rem; font-weight: 800; margin-bottom: 1.5rem; }
+    .cta p { font-size: 1.3rem; opacity: 0.9; max-width: 600px; margin: 0 auto 3rem; }
+    .cta-btn {
+      background: white;
+      border: none;
+      padding: 1.2rem 4rem;
+      border-radius: 80px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #5f4bdb;
+      cursor: pointer;
+      box-shadow: 0 20px 40px -8px #1e1e2f80;
+      transition: 0.3s;
+    }
+    .cta-btn:hover { transform: scale(1.05); background: #f0f0ff; }
+
+    /* ===== MODERN FOOTER ===== */
+    footer {
+      background: #0d0d1a;
+      color: #bdbde0;
+      padding: 4rem 8% 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 3rem;
+    }
+    .footer-col h3 { color: white; margin-bottom: 1.5rem; font-size: 1.3rem; }
+    .footer-col a { display: block; color: #a0a0c0; text-decoration: none; margin: 0.7rem 0; transition: 0.2s; }
+    .footer-col a:hover { color: #fff; padding-left: 8px; }
+    .newsletter input {
+      padding: 1rem;
+      border-radius: 50px;
+      border: none;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    .newsletter button {
+      background: var(--accent-gradient);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .sub-footer {
+      border-top: 1px solid #2d2d55;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      text-align: center;
+    }
+
+    /* floating contact & scroll top */
+    .floating-chat {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      background: var(--accent-gradient);
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      box-shadow: 0 15px 30px #5f4bdb;
+      cursor: pointer;
+      z-index: 99;
+      transition: 0.3s;
+      border: 3px solid white;
+    }
+    .floating-chat:hover { transform: scale(1.1) rotate(10deg); }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 30px; left: 30px;
+      background: #1e1e2f;
+      color: white;
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: 0.3s;
+      border: 2px solid #5f4bdb;
+    }
+    .scroll-top.show { opacity: 1; }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- floating elements -->
+  <div class="floating-chat" onclick="openChat()"><i class="fas fa-comment"></i></div>
+  <div class="scroll-top" id="scrollTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></div>
+
+  <nav>
+    <span class="logo">nexus.</span>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#work">Work</a>
+      <a href="#testimonials">Stories</a>
+      <a href="#" class="nav-btn">Get started</a>
+    </div>
+  </nav>
+
+  <!-- HERO section -->
+  <section id="home" class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>
+          Craft <span class="hero-highlight">digital</span> experiences <br> people actually love.
+        </h1>
+        <p>We build modern, conversion-focused platforms that turn visitors into loyal customers. Join 500+ happy brands.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="pulseOffer()">Start free trial <i class="fas fa-arrow-right"></i></button>
+          <button class="btn-outline">See live demo</button>
+        </div>
+        <div style="margin-top: 2.5rem; display: flex; gap: 2rem;">
+          <span><i class="fas fa-check-circle" style="color:#5f4bdb;"></i> 14-day free</span>
+          <span><i class="fas fa-check-circle" style="color:#5f4bdb;"></i> No credit card</span>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&auto=format" alt="team">
+        <div class="badge"><span>★</span> 4.95 / 5 from 2k+ reviews</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- marquee / trusted brands -->
+  <div class="marquee-section">
+    <div class="marquee">
+      <div class="marquee-content">
+        <i class="fas fa-crown"></i><span>MICROSOFT</span>
+        <i class="fas fa-bolt"></i><span>NIKE</span>
+        <i class="fas fa-star"></i><span>GOOGLE</span>
+        <i class="fas fa-heart"></i><span>ZARA</span>
+        <i class="fas fa-globe"></i><span>SPOTIFY</span>
+        <i class="fas fa-crown"></i><span>MICROSOFT</span>
+        <i class="fas fa-bolt"></i><span>NIKE</span>
+        <i class="fas fa-star"></i><span>GOOGLE</span>
+        <i class="fas fa-heart"></i><span>ZARA</span>
+        <i class="fas fa-globe"></i><span>SPOTIFY</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features section -->
+  <section id="features" class="features">
+    <h2 class="section-title">Engineered for growth</h2>
+    <div class="section-sub">Everything you need to dominate your market</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Lightning fast</h3>
+        <p>Blazing speed that keeps users engaged — and Google happy. Core Web Vitals optimized.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+        <h3>Design freedom</h3>
+        <p>Unlimited customization with our intuitive builder. Stand out from cookie‑cutter sites.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Conversion ready</h3>
+        <p>Built-in A/B testing, heatmaps, and smart CTAs. We help you sell, not just look pretty.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase / portfolio -->
+  <section id="work" class="showcase">
+    <h2 class="section-title">Trusted by innovators</h2>
+    <div class="section-sub">Recent projects that delivered exceptional results</div>
+    <div class="showcase-grid">
+      <div class="showcase-item">
+        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&auto=format" alt="project">
+        <div class="showcase-overlay"><h3>Fintech dashboard</h3><p>+230% user retention</p></div>
+      </div>
+      <div class="showcase-item">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format" alt="project">
+        <div class="showcase-overlay"><h3>E‑commerce brand</h3><p>1.2M monthly visits</p></div>
+      </div>
+      <div class="showcase-item">
+        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?w=600&auto=format" alt="project">
+        <div class="showcase-overlay"><h3>AI startup</h3><p>Featured in TechCrunch</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials section -->
+  <section id="testimonials" class="testimonials">
+    <h2 class="section-title">Don't take our word for it</h2>
+    <div class="section-sub">Join 2,500+ happy clients</div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Nexus completely transformed our online presence. Sales increased 40% in two months. The team is incredibly talented."</p>
+        <div class="author">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="avatar">
+          <div><h4>Olivia Chen</h4><p>CEO, Lumiere</p></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The attention to detail and conversion focus is unmatched. Our bounce rate dropped by 60% after redesign."</p>
+        <div class="author">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="avatar">
+          <div><h4>Marcus V.</h4><p>Founder, Buildscale</p></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Best decision we made. The platform is intuitive, support is 10/10, and the design wins awards."</p>
+        <div class="author">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="avatar">
+          <div><h4>Priya Kapoor</h4><p>CMO, Stellar</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA conversion zone -->
+  <section class="cta">
+    <h2>Ready to scale your brand?</h2>
+    <p>Join thousands of businesses that trust nexus to create stunning, high-performance websites.</p>
+    <button class="cta-btn" onclick="claimOffer()">Claim 14‑day trial <i class="fas fa-rocket"></i></button>
+    <div style="margin-top: 2rem; font-size: 1rem;">No credit card • cancel anytime</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>nexus.</h3>
+        <p style="margin-bottom: 1rem;">Crafting digital experiences that convert.</p>
+        <i class="fab fa-instagram" style="margin-right: 1rem;"></i>
+        <i class="fab fa-twitter"></i>
+      </div>
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Showcase</a>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col newsletter">
+        <h3>Exclusive offers</h3>
+        <p>Get pro tips & insider deals</p>
+        <input type="email" placeholder="your@email.com" id="footerEmail">
+        <button onclick="subscribeFooter()">Subscribe</button>
+      </div>
+    </div>
+    <div class="sub-footer">
+      © 2026 Nexus Labs, Inc. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- JavaScript (interactivity + conversion triggers) -->
+  <script>
+    // scroll to top button
+    window.onscroll = function() {
+      let btn = document.getElementById('scrollTop');
+      if (document.documentElement.scrollTop > 600) btn.classList.add('show');
+      else btn.classList.remove('show');
+    };
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    // interactive floating chat
+    function openChat() {
+      alert("💬 Hi there! A specialist will connect with you within 2 minutes (demo).");
+    }
+
+    // hero button pulse
+    function pulseOffer() {
+      alert("🚀 You're one step away! (Trial started – demo mode)");
+    }
+
+    // CTA button
+    function claimOffer() {
+      alert("🎉 Your 14‑day trial has been activated! Check your email (demo)");
+    }
+
+    // footer subscribe
+    function subscribeFooter() {
+      let email = document.getElementById('footerEmail').value;
+      if (email) alert(`✨ Thanks! Exclusive content sent to ${email}`);
+      else alert("📧 Please enter a valid email.");
+    }
+
+    // dynamic trust badge popup after 8 seconds
+    setTimeout(() => {
+      if (!sessionStorage.getItem('popShown')) {
+        alert("⭐ Limited offer: First 50 users get 30% off annual plan. Use code NEXUS30 (demo)");
+        sessionStorage.setItem('popShown', 'true');
+      }
+    }, 8000);
+
+    // hover micro-interactions (already in CSS)
+    // count-up animation when stats visible (simulated quick win)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // subtle animation hint
+          entry.target.style.transition = '0.3s';
+        }
+      });
+    });
+    document.querySelectorAll('.feature-card, .testimonial-card').forEach(el => observer.observe(el));
+
+    // inline chat bot style message
+    console.log("✨ Nexus landing – high conversion layout ready");
+  </script>
+</body>
+</html>
